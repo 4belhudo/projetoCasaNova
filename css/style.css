@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* Estilos para o header */
+
+header {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vw;
+    min-height: 25vh;
+    background-color: #313131;
+    padding: 10px;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+}
+
+.tabs {
+    list-style-type: none;
+    font-family: "Arial";
+    color: #fff;
+    display: flex;
+    justify-content: start;
+    gap: 50px;
+}
+
+.nav-link:hover {
+    transform: translateY(-3px);
+    transition: transform 0.4s ease;
+    text-shadow: 0.5px 0.5px 8px rgba(255, 255, 255, 0.8);
+}
+
+.submenu {
+    position: absolute;
+    list-style: none;
+    background-color: #313131;
+    padding: 10px;
+    border: 1px solid;
+    display: none;
+    height: 0;
+    transition: slide 0.4s ease;
+}
+
+.nav-submenu:hover .submenu {
+    display: block;
+    height: 100px;
+}
+
+.user-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1vw;
+    margin-right: 40px;
+}
+
+.header-btn-cadastro, .header-btn-login , .header-btn-logout {
+    color: white; 
+    text-decoration: none;
+    font-family: "Arial";
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    padding: 4px;
+}
+
+.header-btn-logout {
+    display: none;
+}
+
+.header-btn-cadastro.logado, .header-btn-login.logado {
+    display: none;
+}
+
+.header-btn-logout.logado {
+    display: block;
+}
+
+/* Estilos para o main */
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "text imgdemo";
+    gap: 40px;
+    align-items: center;
+    margin: 100px 50px;
+    flex: 1;
+}
+
+.text-main {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: x-large;
+    text-align: justify;
+}
+
+.img-demo {
+    grid-area: imgdemo;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.25);
+    justify-self: end;
+}
+
+.img-demo img {
+    height: 500px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* Estilos para a seção Sobre e Projetos */
+
+.box-sobre {
+    width: 60%;
+    text-align: justify;
+    background-color: #f5f5f5;
+    padding: 20px;
+    margin-bottom: 50px;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.text-sobre {
+    font-size: large;
+}
+
+.projetos-container {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    margin: 0 20px 50px;
+    background-color: #fff;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    gap: 30px;
+    padding: 30px;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.projetos-box {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card-cozinha, .card-quarto, .card-sala {
+    width: 400px;
+    height: 300px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-cozinha:hover, .card-quarto:hover, .card-sala:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+.img-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+/* Estilos para o footer */
+
+footer {
+    background-color: #313131;
+    text-align: center;
+    padding: 50px 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    color: white;
+    font-size: small;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+h3 {
+    justify-self: left;
+    margin-left: 30px;
+    margin-bottom: 10px;
+}
+
+.contact-info {
+    list-style-type: none;
+    font-size: medium;
+    justify-items: left;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+/* Estilos para o dark mode */
+
+.btn-box-darkmode {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999; 
+}
+
+#btn-light {
+    display: none;
+}
+
+
+body.dark-theme #btn-dark {
+    display: none;
+    
+}
+
+body.dark-theme #btn-light {
+    display: block; 
+}
+
+body.dark-theme {
+    background-color: #202020;
+    color: #fff; 
+}
+
+body.dark-theme header, body.dark-theme footer, body.dark-theme .submenu {
+    background-color: #0e0d0d;
+}
+
+body.dark-theme .box-sobre, body.dark-theme .projetos-container {
+    background-color: #2b2a2a; 
+    color: #fff;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.6); 
+}
+
+/* Estilos para responsividade */
+
+@media (max-width: 1400px) {
+
+body {
+    max-width: 100vw;
+}
+
+.tabs {
+        justify-content: center;
+        margin-top: 30px;
+        margin-bottom: 0px;
+    }
+    
+.user-area {
+        margin-left: 30px;
+        margin-bottom: 30px;
+    }
+
+main {
+        grid-template-columns: 1fr;
+        grid-template-areas: "text" "imgdemo";
+        margin: 30px 20px 50px;
+    }
+    
+    .text-main {
+        margin-left: 20px;
+        margin-right: 20px;
+        font-size: large;
+    }
+
+    .img-demo {
+        justify-self: center;
+        max-height: 100vh;
+        margin-top: 20px;
+    }
+
+    .img-demo img {
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+    .box-sobre {
+        width: 90%;
+    }
+}

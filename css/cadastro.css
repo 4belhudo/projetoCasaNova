@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f9fafb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.cabecalho {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    color: #555;
+    font-size: 17px;
+}
+
+.box-formulario {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.grid-formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.largura-total {
+    display: grid;
+    grid-column: span 2;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-input label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #222;
+}
+
+.grupo-input input {
+    padding: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+}
+
+.grupo-input select {
+    padding: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+}
+
+.grupo-input input::placeholder {
+    color: #aaa;
+}
+
+.grupo-input input:focus {
+    border-color: #555;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.grupo-input select:focus {
+    border-color: #555;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.botao-enviar {
+    grid-column: span 2;
+    margin-top: 10px;
+    padding: 16px;
+    background-color: #222222;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.4s, color 0.4s, translate 0.5s;
+}
+
+.botao-enviar:hover {
+    background-color: #444444;
+    translate: 0 -3px;
+}
+
+.container-link-login {
+    grid-column: span 2;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #555;
+}
+
+.container-link-login a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.container-link-login a:hover {
+    text-decoration: underline;
+}
+
+/* SECÃO ERROR */
+
+.grupo-input .msg-erro {
+    display: none;
+}
+
+.grupo-input.error .msg-erro {
+    color: #ff3b25;
+    display: block;
+    margin-top: 5px;
+}
+
+.grupo-input.error input {
+    border-color: #ff3b25;
+}
+
+body.dark-theme .grupo-input.error input {
+    border-color: #ff3b25;
+}
+
+/* SEÇÃO VALIDADO */
+
+.msg-validado {
+    display: none;
+}
+
+.msg-validado.valido {
+    color: #28a745;
+    display: flex;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+body.dark-theme .msg-validado.valido {
+    color: #28a745;
+}
+
+/* SEÇÃO DARK-MODE */
+
+.btn-box-darkmode {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999; 
+}
+
+#btn-light {
+    display: none;
+}
+
+
+body.dark-theme #btn-dark {
+    display: none;
+    
+}
+
+body.dark-theme #btn-light {
+    display: block; 
+}
+
+body.dark-theme {
+    background-color: #121212;
+    color: #fff;
+}
+
+body.dark-theme h1 {
+    color: #fff;
+}
+
+body.dark-theme p {
+    color: #aaa;
+}
+
+body.dark-theme .box-formulario {
+    background-color: #222222;
+}
+
+body.dark-theme .grupo-input label {
+    color: #ffffff;
+}
+
+body.dark-theme .grupo-input input {
+    color: #ffffff;
+    background-color: #2d2d2d;
+    border: 1px solid #555555;
+}
+
+body.dark-theme .grupo-input select {
+    color: #ffffff;
+    background-color: #2d2d2d;
+    border: 1px solid #555555;
+}
+
+body.dark-theme .grupo-input input:focus {
+    border-color: #aaa;
+    box-shadow: 0 0 0 2px rgba(224, 223, 223, 0.1);
+}
+
+body.dark-theme .botao-enviar {
+    background-color: #fff;
+    color: #222222;
+}
+
+body.dark-theme .botao-enviar:hover {
+    background-color: #e0e0e0;
+}
+
+body.dark-theme .container-link-login {
+    color: #ccc;
+}
+
+body.dark-theme .container-link-login a {
+    color: #ffffff;
+}
+
+/* SEÇÃO RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .grid-formulario {
+        grid-template-columns: 1fr;
+    }
+    .largura-total, .botao-enviar, .container-link-login {
+        grid-column: span 1;
+    }
+}

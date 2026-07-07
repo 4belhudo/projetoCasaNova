@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Casa Nova | Login</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="../css/login.css">
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="login-box">
+                <div class="login-title">
+                    <h2>Login</h2>
+                </div>
+
+                <form action="" id="formulario" class="formulario">
+                    <div class="grupo-input">
+                        <label>Login</label>
+                        <input type="text" id="login" name="login" placeholder="Digite seu Login">
+                        <span class="msg-erro"></span>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label>Senha</label>
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha">
+                        <span class="msg-erro"></span>
+                    </div>
+
+                    <button type="submit" class="btn-entrar" id="btnEntrar">Entrar</button>
+                    <span class="msg-validado"></span>
+
+                    <div class="container-link-login">
+                        Não possui uma conta? <a href="cadastro.html">Cadastre-se</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+            <div class="btn-box-darkmode">
+                <button type="button" id="btn-light" class="btn btn-light">Claro</button>
+                <button type="button" id="btn-dark" class="btn btn-dark">Escuro</button>
+            </div>
+        <script src="../script/darkmode.js"></script> 
+        <script src="https://unpkg.com/imask"></script>
+        <script src="../script/mascaraLogin.js"></script> 
+        <script src="../script/login.js"></script>  
+    </body>
+</html>
